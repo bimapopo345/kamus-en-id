@@ -1,23 +1,56 @@
-List Of English Words
-=============
+# Kamus Bahasa Inggris–Indonesia (English–Indonesian Dictionary)
 
-A text file containing over 466k English words.
+Kamus **English → Indonesia** berbentuk JSON untuk pencarian kata langsung di aplikasi, bot Discord, bot Telegram, game, atau proyek web. Gunakan `kamus-en-id.json` untuk lookup cepat tanpa perlu menerjemahkan saat aplikasi berjalan.
 
-While searching for a list of english words (for an auto-complete tutorial)
-I found: https://stackoverflow.com/questions/2213607/how-to-get-english-language-word-database which refers to [https://www.infochimps.com/datasets/word-list-350000-simple-english-words-excel-readable](https://web.archive.org/web/20131118073324/https://www.infochimps.com/datasets/word-list-350000-simple-english-words-excel-readable) (archived).
+```json
+{
+  "hello": "halo"
+}
+```
 
-No idea why infochimps put the word list inside an excel (.xls) file.
+## Isi kamus
 
-I pulled out the words into a simple new-line-delimited text file.
-Which is more useful when building apps or importing into databases etc.
+- **370.100 entri** dari daftar kata [dwyl/english-words](https://github.com/dwyl/english-words).
+- Satu kata Inggris menjadi key dan glosarium Indonesia menjadi value.
+- Bila ada beberapa arti umum, arti dipisahkan dengan titik koma.
+- Terjemahan dibuat dengan model `freepi/deepseek-v4.1-flash`; kata tanpa konteks kalimat dapat memiliki arti lain.
 
-Copyright still belongs to them.
+## Pakai di JavaScript / Node.js
 
-Files you may be interested in:
+```js
+const kamus = require("./kamus-en-id.json");
 
--  [words.txt](words.txt) contains all words.
--  [words_alpha.txt](words_alpha.txt) contains only [[:alpha:]] words (words that only have letters, no numbers or symbols). If you want a quick solution choose this.
--  [words_dictionary.json](words_dictionary.json) contains all the words from words_alpha.txt as json format. 
-If you are using Python, you can easily load this file and use it as a dictionary for faster performance. All the words are assigned with 1 in the dictionary.
+function cariArti(kata) {
+  return kamus[kata.toLowerCase()] ?? null;
+}
 
-See [read_english_dictionary.py](read_english_dictionary.py) for example usage.
+console.log(cariArti("hello")); // halo
+```
+
+## Pakai di Python
+
+```python
+import json
+
+with open("kamus-en-id.json", encoding="utf-8") as file:
+    kamus = json.load(file)
+
+print(kamus.get("hello"))  # halo
+```
+
+## Berkas
+
+| Berkas | Isi |
+| --- | --- |
+| `kamus-en-id.json` | Kamus Inggris ke Indonesia, siap dipakai untuk lookup |
+| `words_dictionary.json` | Daftar kata Inggris dari proyek sumber |
+| `words_alpha.txt` | Daftar kata yang hanya berisi huruf |
+| `words.txt` | Daftar kata Inggris lengkap dari proyek sumber |
+
+## Sumber dan lisensi
+
+Daftar kata Inggris berasal dari [dwyl/english-words](https://github.com/dwyl/english-words). Berkas `LICENSE.md` dari proyek sumber tetap disertakan. README proyek sumber juga menyebut bahwa hak cipta daftar kata tetap berada pada sumber aslinya; periksa catatan tersebut sebelum memakai ulang daftar kata untuk kebutuhan tertentu.
+
+## Kata kunci
+
+Kamus bahasa Inggris Indonesia, kamus Inggris Indonesia JSON, kamus online offline, terjemahan kata Inggris ke Indonesia, English to Indonesian dictionary, English Indonesian word list, lookup kamus untuk bot, kamus JSON untuk JavaScript dan Python.
