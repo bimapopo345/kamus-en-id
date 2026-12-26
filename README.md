@@ -1,6 +1,6 @@
 # Kamus Bahasa Inggris–Indonesia (English–Indonesian Dictionary)
 
-Kamus **English → Indonesia** berbentuk JSON untuk pencarian kata langsung di aplikasi, bot Discord, bot Telegram, game, atau proyek web. Gunakan `kamus-en-id.json` untuk lookup cepat tanpa perlu menerjemahkan saat aplikasi berjalan.
+Kamus **English → Indonesia** berbentuk JSON untuk pencarian kata langsung di aplikasi, bot Discord, bot Telegram, game, atau proyek web. Gunakan `kamus-en-id.json` untuk lookup tanpa menerjemahkan saat aplikasi berjalan.
 
 ```json
 {
@@ -10,21 +10,16 @@ Kamus **English → Indonesia** berbentuk JSON untuk pencarian kata langsung di 
 
 ## Isi kamus
 
-- **370.100 entri** dari daftar kata [dwyl/english-words](https://github.com/dwyl/english-words).
-- Satu kata Inggris menjadi key dan glosarium Indonesia menjadi value.
-- Bila ada beberapa arti umum, arti dipisahkan dengan titik koma.
-- Terjemahan dibuat dengan model `freepi/deepseek-v4.1-flash`; kata tanpa konteks kalimat dapat memiliki arti lain.
+- **370.100 entri** berdasarkan daftar kata [dwyl/english-words](https://github.com/dwyl/english-words).
+- Kata Inggris sebagai key dan glosarium Indonesia sebagai value.
+- Beberapa arti umum dipisahkan dengan titik koma.
+- Terjemahan kata tanpa konteks kalimat dapat memiliki arti lain.
 
 ## Pakai di JavaScript / Node.js
 
 ```js
 const kamus = require("./kamus-en-id.json");
-
-function cariArti(kata) {
-  return kamus[kata.toLowerCase()] ?? null;
-}
-
-console.log(cariArti("hello")); // halo
+console.log(kamus["hello"]); // halo
 ```
 
 ## Pakai di Python
@@ -38,18 +33,24 @@ with open("kamus-en-id.json", encoding="utf-8") as file:
 print(kamus.get("hello"))  # halo
 ```
 
-## Berkas
+## Buat ulang atau lanjutkan terjemahan
 
-| Berkas | Isi |
-| --- | --- |
-| `kamus-en-id.json` | Kamus Inggris ke Indonesia, siap dipakai untuk lookup |
-| `words_dictionary.json` | Daftar kata Inggris dari proyek sumber |
-| `words_alpha.txt` | Daftar kata yang hanya berisi huruf |
-| `words.txt` | Daftar kata Inggris lengkap dari proyek sumber |
+Skrip `translate_dictionary.mjs` memakai Node.js 20+ dan API OpenAI-compatible. Isi alamat API dan key melalui environment variable; key tidak perlu ditulis ke file.
+
+```powershell
+$env:ENID_BASE_URL = 'https://alamat-api/v1'
+$env:ENID_API_KEY = 'API_KEY'
+$env:ENID_MODEL = 'freepi/deepseek-v4.1-flash'
+$env:ENID_CONCURRENCY = '40'
+$env:ENID_BATCH_SIZE = '50'
+node .\translate_dictionary.mjs
+```
+
+Skrip membaca `words_dictionary.json`, menyimpan checkpoint ke `checkpoint_en_id.json`, dan membuat `kamus-en-id.json`. Jalankan ulang untuk melanjutkan setelah koneksi terputus.
 
 ## Sumber dan lisensi
 
-Daftar kata Inggris berasal dari [dwyl/english-words](https://github.com/dwyl/english-words). Berkas `LICENSE.md` dari proyek sumber tetap disertakan. README proyek sumber juga menyebut bahwa hak cipta daftar kata tetap berada pada sumber aslinya; periksa catatan tersebut sebelum memakai ulang daftar kata untuk kebutuhan tertentu.
+Daftar kata berasal dari [dwyl/english-words](https://github.com/dwyl/english-words). Berkas `LICENSE.md` dari proyek sumber tetap disertakan. README proyek sumber menyebut bahwa hak cipta daftar kata tetap berada pada sumber aslinya; periksa catatan tersebut sebelum memakai ulang daftar kata untuk kebutuhan tertentu.
 
 ## Kata kunci
 
